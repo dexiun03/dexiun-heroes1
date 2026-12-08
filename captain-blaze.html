@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Meet Captain Blaze, a DEXIUN HERO. Choose a message and hear your Trinidadian superhero speak.">
+  <title>Captain Blaze | DEXIUN HEROES</title>
+  <style>
+    :root {
+      --navy: #101c35;
+      --panel: #1b3152;
+      --gold: #ffc857;
+      --white: #ffffff;
+      --muted: #d6deeb;
+      --red: #e34a3d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 50% 5%, rgba(227,74,61,.28), transparent 34rem),
+        var(--navy);
+      line-height: 1.55;
+    }
+    .wrap { width: min(760px, 92%); margin: auto; }
+    header { padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,.12); }
+    .brand { color: var(--white); text-decoration: none; font-weight: 900; letter-spacing: 2px; }
+    .brand span { color: var(--gold); }
+    .hero { text-align: center; padding: 42px 0 24px; }
+    .eyebrow { color: var(--gold); letter-spacing: 3px; font-size: .78rem; font-weight: 800; }
+    h1 { margin: 8px 0 0; font-size: clamp(2.5rem, 9vw, 4.5rem); line-height: 1; }
+    .tagline { color: var(--gold); font-weight: 900; letter-spacing: 1.5px; margin: 12px 0 22px; }
+    .art-placeholder {
+      width: min(100%, 390px);
+      min-height: 250px;
+      margin: 0 auto 20px;
+      border: 2px dashed rgba(255,200,87,.65);
+      border-radius: 24px;
+      background: linear-gradient(145deg, #263e61, #172945);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: var(--muted);
+    }
+    .art-placeholder strong { display: block; color: var(--gold); font-size: 1.15rem; }
+    .intro { max-width: 590px; margin: 0 auto; color: var(--muted); font-size: 1.05rem; }
+    .messages { padding: 26px 0 54px; }
+    .messages h2 { text-align: center; font-size: 1.8rem; margin-bottom: 8px; }
+    .hint { text-align: center; color: var(--muted); margin: 0 auto 24px; }
+    .message {
+      background: linear-gradient(145deg, #203b60, var(--panel));
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 18px;
+      padding: 20px;
+      margin: 14px 0;
+    }
+    .message h3 { margin: 0 0 6px; color: var(--gold); }
+    .message p { color: var(--muted); margin: 0 0 16px; }
+    button {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 13px 20px;
+      min-height: 48px;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    button:hover { filter: brightness(1.06); }
+    button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+    .status { min-height: 1.5em; color: var(--gold); font-size: .9rem; margin-top: 10px; }
+    .note {
+      background: rgba(255,200,87,.1);
+      border: 1px solid rgba(255,200,87,.35);
+      border-radius: 14px;
+      padding: 15px;
+      color: var(--muted);
+      font-size: .9rem;
+      margin-top: 22px;
+    }
+    footer { text-align: center; color: var(--muted); padding: 24px 0 34px; font-size: .85rem; }
+    footer strong { color: var(--gold); letter-spacing: 1px; }
+    @media (max-width: 480px) {
+      .hero { padding-top: 32px; }
+      .message { padding: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="index.html">DEXIUN <span>HEROES</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="eyebrow">POWERED BY DEXIUN TECH DESIGN</div>
+      <h1>CAPTAIN BLAZE</h1>
+      <div class="tagline">STAND STRONG • SHINE BRIGHT • BLAZE YOUR OWN TRAIL</div>
+
+      <!-- Replace this placeholder with Captain Blaze's approved character artwork. -->
+      <div class="art-placeholder">
+        <div>
+          <strong>CAPTAIN BLAZE ARTWORK GOES HERE</strong>
+          Add your original Captain Blaze character image before publishing.
+        </div>
+      </div>
+
+      <p class="intro">
+        Greetings, young hero! Choose a message below and hear Captain Blaze.
+        Be brave, be kind, believe in yourself, and never give up!
+      </p>
+    </section>
+
+    <section class="messages wrap">
+      <h2>Choose your message</h2>
+      <p class="hint">Tap a button to hear Captain Blaze speak.</p>
+
+      <article class="message">
+        <h3>1. Hero Greeting</h3>
+        <p>“Hey there, young hero! Captain Blaze is here! Are you ready for an amazing adventure? Let's go!”</p>
+        <button type="button" onclick="playMessage('greeting', this)">▶ PLAY GREETING</button>
+        <div class="status" aria-live="polite"></div>
+      </article>
+
+      <article class="message">
+        <h3>2. Motivation Message</h3>
+        <p>“Listen up, young champion! Believe in yourself. Be brave, be kind, and never let anyone tell you that you can't achieve your dreams!”</p>
+        <button type="button" onclick="playMessage('motivation', this)">▶ PLAY MOTIVATION</button>
+        <div class="status" aria-live="polite"></div>
+      </article>
+
+      <article class="message">
+        <h3>3. Superhero Chant</h3>
+        <p>“Stand strong! Shine bright! Captain Blaze is ready for the fight! Courage in my heart, fire in my soul! Together, young heroes, we can reach our goal!”</p>
+        <button type="button" onclick="playMessage('chant', this)">▶ PLAY SUPERHERO CHANT</button>
+        <div class="status" aria-live="polite"></div>
+      </article>
+
+      <div class="note">
+        <strong>Production note:</strong> The play buttons are ready, but they will play audio only after the three recorded MP3 files are added to the website folder. Use these exact filenames:
+        <strong>captain-blaze-greeting.mp3</strong>,
+        <strong>captain-blaze-motivation.mp3</strong>, and
+        <strong>captain-blaze-chant.mp3</strong>.
+      </div>
+
+      <audio id="greeting" preload="none" src="captain-blaze-greeting.mp3"></audio>
+      <audio id="motivation" preload="none" src="captain-blaze-motivation.mp3"></audio>
+      <audio id="chant" preload="none" src="captain-blaze-chant.mp3"></audio>
+    </section>
+  </main>
+
+  <footer>
+    <strong>DEXIUN TECH DESIGN</strong><br>
+    ENGRAVE • CUT • CREATE<br>
+    DEXIUN HEROES — Interactive character experiences
+  </footer>
+
+  <script>
+    let currentAudio = null;
+
+    async function playMessage(id, button) {
+      const audio = document.getElementById(id);
+      const card = button.closest('.message');
+      const status = card.querySelector('.status');
+
+      if (currentAudio && currentAudio !== audio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+      }
+
+      if (!audio) return;
+
+      if (!audio.paused) {
+        audio.pause();
+        status.textContent = 'Paused.';
+        return;
+      }
+
+      document.querySelectorAll('.message .status').forEach(el => el.textContent = '');
+      currentAudio = audio;
+      status.textContent = 'Loading Captain Blaze...';
+
+      try {
+        await audio.play();
+        status.textContent = 'Captain Blaze is speaking!';
+        audio.onended = () => { status.textContent = 'Message finished. Choose another message!'; };
+      } catch (error) {
+        status.textContent = 'Audio is not uploaded yet. Add the matching MP3 file to the website folder.';
+      }
+    }
+  </script>
+</body>
+</html>
