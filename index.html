@@ -99,7 +99,21 @@ text-align:center;
 }
 footer{text-align:center;padding:30px;color:var(--muted)}
 footer strong{color:var(--gold)}
-@media(max-width:700px){
+.banner {
+  width: 100%;
+  background: #101c35;
+  text-align: center;
+  padding: 15px;
+}
+.banner img {
+  width: 100%;
+  max-width: 1400px;
+  height: auto;
+  display: block;
+  margin: auto;
+  border-radius: 12px;
+}
+  @media(max-width:700px){
 .cards,.steps{grid-template-columns:1fr}
 .character{height:300px}
 }
@@ -119,6 +133,9 @@ footer strong{color:var(--gold)}
 </header>
 
 <main>
+  <div class="banner">
+  <img src="hero-banner.jpeg" alt="DEXIUN HEROES - Captain Blaze, Turbo Max and Wonder Spark">
+</div>
 <section class="hero">
 <div class="eyebrow">POWERED BY DEXIUN TECH DESIGN</div>
 <h1>Every Sticker Has a Story.<br>
